@@ -1,26 +1,66 @@
 # Admin Menu & Anti Cheat
 
-Admin tools, player activity logs and PAK checks for ICARUS dedicated servers and player-hosted co-op.
+Manage your ICARUS prospect in-game. Review player activity, set mod rules and help players without leaving the session.
 
-**Version 0.8.2 · Week 261 · ICARUS 3.0.39**
+**v0.8.4 · Week 263 · ICARUS 3.1.1.161784 · Dedicated servers and player-hosted co-op**
 
-[Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak) · [Download the Week 261 ZIP with install notes](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.2/Admin-Menu-and-Anti-Cheat-0.8.2-Week-261-Nexus.zip)
+[Download the Week 263 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.4/Admin-Menu-and-Anti-Cheat-0.8.4-Week-263-Nexus.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
 
-## 📦 Install or update
+## 📦 Joining a game
 
-1. Stop the host and close ICARUS. Copy `Anticheat_P.pak` into `Icarus\Content\Paks\mods` on the dedicated server or co-op host and on every player's PC.
-2. Replace any older PAK, including the Week 260 build marked 0.8.2. Keep one copy separate from gameplay merges and leave ICARUS checksum checks enabled.
-3. Start the server or host a multiplayer prospect. The mod creates `Saved\Anticheat\Admins` on the host. Existing admin registrations and saved PAK policies carry over.
+**Every player and the host need the same `Anticheat_P.pak`.** A new policy requires only this file. Your host can choose to require other mods.
 
-## 🔑 Admin access
+1. Close ICARUS. In Steam, open **Manage → Browse local files** for ICARUS.
+2. Extract the ZIP and place the PAK at the path below. Create the `mods` folder if needed.
+3. Replace the previous copy, including Week 262 copies marked 0.8.4. Keep the PAK separate from gameplay merges.
+4. Start ICARUS and join. Regular players can skip the admin setup.
 
-Create an empty file in the host's `Admins` folder for each registered admin. Use their 17-digit Steam64 ID and the `.admin` extension. For example, `Saved\Anticheat\Admins\76561198000000000.admin`. On a Windows co-op host, the usual folder is `%LOCALAPPDATA%\Icarus\Saved\Anticheat\Admins`.
+```text
+Icarus\Content\Paks\mods\Anticheat_P.pak
+```
 
-- **Dedicated server** — Press **F8** in the prospect and choose **Admin login** with the server admin password. If you're already signed in, choose **Refresh**.
-- **Co-op host** — Press **F8** and choose **Refresh**. To approve a registered guest, have them choose **Refresh** and send you their code privately. Within five minutes, open **Server**, enter the code and choose **Authorize**. The guest chooses **Refresh** again. Approval ends when they disconnect.
+**Can't join?** Check that you have the same build as your host and move older copies outside `Paks`. Give the host your player name and the time you tried to join so they can check **Live log**.
 
-## 🛠 In the menu
+## 🔑 Hosting and admin access
 
-- **PAK policy** controls which PAKs players need, may use or are blocked from using.
-- **Admin tools**, **World** and **Server** include flight, noclip, item and mount spawning, weather, mission resets and prospect saves.
-- **Live log** shows player names, account IDs, actions and server decisions. Search by player or item. For older entries, open `Saved\Logs\Anticheat-Actions-*.log` on the host. A requested or forwarded action shows what reached the server.
+Stop the server or co-op session before updating. Install the same PAK on the host at the path above. Leave ICARUS checksum checks enabled. Your saved PAK policy and admin registrations carry over.
+
+When the prospect opens, the host creates the **Admins** folder. Add one empty file there per admin. Replace the example number with their 17-digit Steam64 ID and make sure the filename ends in `.admin`.
+
+| Host | Where to register an admin |
+| --- | --- |
+| Dedicated server | `Saved\Anticheat\Admins\76561198000000000.admin` |
+| GPORTAL file manager | **Home → Icarus → Config → Saved → Anticheat → Admins** |
+| Windows co-op host | `%LOCALAPPDATA%\Icarus\Saved\Anticheat\Admins` |
+
+Press **F8** on the prospect. You can change this key under **Settings → Controls**.
+
+- **Dedicated server** — Enter the server admin password and choose **Admin login**. Already signed in through ICARUS? Choose **Refresh**.
+- **Co-op host** — Register yourself and open the menu to sign in automatically. No password needed.
+- **Co-op guest admin** — Choose **Refresh** and send the code privately to your host. Within five minutes, the host enters the code under **Server → Co-op admin access** and chooses **Authorize**. Choose **Refresh** again. Approval ends when you disconnect or the host revokes it.
+
+### Optional roles
+
+Keep the `.admin` file. For either role, add a second empty file in the same folder with the same Steam64 ID.
+
+- **`.owner`** adds ban and unban controls. A registered co-op host already has owner access.
+- **`.moderator`** limits access to the roster, logs, notes and kicks, with no admin bypass.
+
+These roles only apply to this mod. ICARUS and other mods have their own permissions.
+
+## 🛡️ PAK policy
+
+Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. **Apply policy** rechecks everyone connected.
+
+**Server → My admin bypass** starts **ON** for recognized full admins and owners. It allows that account to join with missing, extra or banned gameplay mods. Turn it off to follow the normal rules at the next check. Exceptions are logged. Everyone still needs the matching anti-cheat PAK.
+
+## 🛠️ In the menu
+
+- **Players** — Visit a player, bring them to you, inspect their inventory, give items, spectate or help recover a tame.
+- **Map** — Dismount, turn off noclip, then right-click and choose **TP here**. **Players → Undo last teleport** returns the last character you moved.
+- **Admin tools** — Toggle flight, noclip, god mode or Inspect. Hold **Shift** for triple flight speed. Spawn items, deployables and named mounts with a chosen level and phenotype.
+- **World** — Manage weather, time and deposits. Restart the current mission or review and confirm a reset of mission history and Great Hunt choices on this prospect.
+- **Server** — Save the prospect, send an announcement or manage co-op admin access.
+- **Live log** — Search by player, item or action. Review joins, PAK decisions and disconnects. Older entries are in `Saved\Logs\Anticheat-Actions-*.log` on the host.
+
+PAK checks use client reports. The log shows activity the server can see. The mod can't tell which programs someone has open on their PC.
