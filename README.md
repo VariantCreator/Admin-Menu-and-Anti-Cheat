@@ -2,9 +2,9 @@
 
 Manage your ICARUS prospect in-game. Review player activity, set mod rules and help players without leaving the session.
 
-**v0.8.4 · Week 263 · ICARUS 3.1.1.161784 · Dedicated servers and player-hosted co-op**
+**v0.8.5 · Week 264 · ICARUS 3.1.2.161811 · Dedicated servers and player-hosted co-op**
 
-[Download the Week 263 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.4/Admin-Menu-and-Anti-Cheat-0.8.4-Week-263-Nexus.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
+[Download the Week 264 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.5/Admin-Menu-and-Anti-Cheat-0.8.5-Week-264-Nexus.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
 
 ## 📦 Joining a game
 
@@ -12,7 +12,7 @@ Manage your ICARUS prospect in-game. Review player activity, set mod rules and h
 
 1. Close ICARUS. In Steam, open **Manage → Browse local files** for ICARUS.
 2. Extract the ZIP and place the PAK at the path below. Create the `mods` folder if needed.
-3. Replace the previous copy, including Week 262 copies marked 0.8.4. Keep the PAK separate from gameplay merges.
+3. Replace the previous copy, including any Week 263 copy marked 0.8.5. Keep the PAK separate from gameplay merges.
 4. Start ICARUS and join. Regular players can skip the admin setup.
 
 ```text
@@ -20,6 +20,14 @@ Icarus\Content\Paks\mods\Anticheat_P.pak
 ```
 
 **Can't join?** Check that you have the same build as your host and move older copies outside `Paks`. Give the host your player name and the time you tried to join so they can check **Live log**.
+
+## 🧭 Travel by chat
+
+Type **`/tp`** in chat to list public destinations on this prospect. Use **`/tp Hub`** or **`/tp North Ridge`** to travel. Anyone can use a published stop. Names ignore capitalization.
+
+Dismount and stand on the ground. Allow up to 12 seconds for terrain to load. Move 6 metres to cancel. A successful trip starts a shared cooldown across all stops, normally 30 seconds per player.
+
+**To add a stop**, stand at the destination and open **F8 → Waypoints**. Enter a name, choose **Save here**, then **Publish to chat** and confirm. Up to 12 private waypoints last for your session. Up to 24 public stops are saved on the prospect until an admin chooses **Unpublish**. Change **Chat cooldown** and choose **Apply cooldown** to set a new wait immediately. Set it to 0 to disable the wait.
 
 ## 🔑 Hosting and admin access
 
@@ -37,20 +45,20 @@ Press **F8** on the prospect. You can change this key under **Settings → Contr
 
 - **Dedicated server** — Enter the server admin password and choose **Admin login**. Already signed in through ICARUS? Choose **Refresh**.
 - **Co-op host** — Register yourself and open the menu to sign in automatically. No password needed.
-- **Co-op guest admin** — Choose **Refresh** and send the code privately to your host. Within five minutes, the host enters the code under **Server → Co-op admin access** and chooses **Authorize**. Choose **Refresh** again. Approval ends when you disconnect or the host revokes it.
+- **Co-op guest admin** — Choose **Refresh** and send the code privately to your host. Within five minutes, the host enters the code under **Server → Co-op admin access** and chooses **Review grant**. Check the name and Steam64 ID before choosing **Grant access**. Choose **Refresh** again. Approval ends when you disconnect or the host revokes it.
 
 ### Optional roles
 
 Keep the `.admin` file. For either role, add a second empty file in the same folder with the same Steam64 ID.
 
-- **`.owner`** adds ban and unban controls. A registered co-op host already has owner access.
-- **`.moderator`** limits access to the roster, logs, notes and kicks, with no admin bypass.
+- **`.owner`** adds ban and unban controls. The registered co-op host gets owner access automatically. Dedicated server owners need both files. Use **Refresh** and check for the **OWNER** badge.
+- **`.moderator`** limits access to the roster, logs, notes and kicks, with no admin bypass. It takes priority over `.owner`.
 
 These roles only apply to this mod. ICARUS and other mods have their own permissions.
 
 ## 🛡️ PAK policy
 
-Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. **Apply policy** rechecks everyone connected.
+Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. For a client-only mod, use **Client-only PAK** and enter the exact file size in bytes. Select **Review changes**, then **Apply policy** to recheck everyone connected.
 
 **Server → My admin bypass** starts **ON** for recognized full admins and owners. It allows that account to join with missing, extra or banned gameplay mods. Turn it off to follow the normal rules at the next check. Exceptions are logged. Everyone still needs the matching anti-cheat PAK.
 
@@ -58,9 +66,11 @@ Use **Required** for mods everyone needs, **Allowed** for optional mods and **Ba
 
 - **Players** — Visit a player, bring them to you, inspect their inventory, give items, spectate or help recover a tame.
 - **Map** — Dismount, turn off noclip, then right-click and choose **TP here**. **Players → Undo last teleport** returns the last character you moved.
-- **Admin tools** — Toggle flight, noclip, god mode or Inspect. Hold **Shift** for triple flight speed. Spawn items, deployables and named mounts with a chosen level and phenotype.
+- **Admin tools** — Toggle flight, noclip, god mode or Inspect. Hold **Shift** for triple flight speed. Save item kits, drop up to 100 items at a time, spawn wildlife and customize mounts. Use **Inspect** to repair a structure or service a parked aircraft.
 - **World** — Manage weather, time and deposits. Restart the current mission or review and confirm a reset of mission history and Great Hunt choices on this prospect.
-- **Server** — Save the prospect, send an announcement or manage co-op admin access.
-- **Live log** — Search by player, item or action. Review joins, PAK decisions and disconnects. Older entries are in `Saved\Logs\Anticheat-Actions-*.log` on the host.
+- **Server** — Save the prospect or send an announcement. Only a co-op host can approve or revoke guest admins.
+- **Live log** — Pause the view, search by player, item or action and expand **Details**. Review joins, PAK decisions and disconnects. Older entries are in `Saved\Logs\Anticheat-Actions-*.log` on the host.
+
+With the menu closed, hold **Ctrl + Shift** and press **F1** for flight, **F2** for noclip or **F3** for god mode. With **Inspect** on, use **F4** to repair or **F5** to refuel. Review the target, then repeat the shortcut within 12 seconds.
 
 PAK checks use client reports. The log shows activity the server can see. The mod can't tell which programs someone has open on their PC.
