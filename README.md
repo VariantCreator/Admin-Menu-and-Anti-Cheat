@@ -2,9 +2,9 @@
 
 Manage your ICARUS prospect in-game. Review player activity, set mod rules and help players without leaving the session.
 
-**v0.8.5 · Week 264 · ICARUS 3.1.2.161811 · Dedicated servers and player-hosted co-op**
+**v0.8.6 · Week 265 · ICARUS 3.1.3.161830 · Dedicated servers and player-hosted co-op**
 
-[Download the Week 264 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.5/Admin-Menu-and-Anti-Cheat-0.8.5-Week-264-Nexus.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
+[Download the Week 265 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.6/Admin-Menu-and-Anti-Cheat-0.8.6-Week-265.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
 
 ## 📦 Joining a game
 
@@ -12,14 +12,27 @@ Manage your ICARUS prospect in-game. Review player activity, set mod rules and h
 
 1. Close ICARUS. In Steam, open **Manage → Browse local files** for ICARUS.
 2. Extract the ZIP and place the PAK at the path below. Create the `mods` folder if needed.
-3. Replace the previous copy, including any Week 263 copy marked 0.8.5. Keep the PAK separate from gameplay merges.
+3. Replace any previous copy, even if it also says v0.8.6. Keep the PAK separate from gameplay merges.
 4. Start ICARUS and join. Regular players can skip the admin setup.
 
 ```text
 Icarus\Content\Paks\mods\Anticheat_P.pak
 ```
 
-**Can't join?** Check that you have the same build as your host and move older copies outside `Paks`. Give the host your player name and the time you tried to join so they can check **Live log**.
+## Trouble joining?
+
+Your PC has up to **120 seconds** to send the first PAK report. The check ends as soon as the server accepts your reply. Confirmed violations still trigger an immediate kick request. Rechecks after a policy change allow **60 seconds**.
+
+With the updated PAK on both ends, the ICARUS popup can show the AntiCheat code and reason even when file details arrive too late.
+
+| Code | What to do |
+| --- | --- |
+| AC-101 | The server didn't receive the first report in time. Try joining again. |
+| AC-201 or AC-202 | A required file is missing or a PAK's size differs. Get the host's copy. |
+| AC-203 | Check for unlisted PAKs and numbered downloads like `Anticheat_P (2).pak`. Keep one copy named `Anticheat_P.pak`. |
+| AC-204 or AC-205 | The server blocks a mod or detected known Rada Cheat Menu assets. Remove the blocked mod and restart ICARUS. |
+
+The ZIP guide lists all the codes. If you received extra details, check the time in `%LOCALAPPDATA%\Icarus\Saved\Logs\Anticheat-LastKick.txt`. A regular connection error can have other causes. Give the host your player name and disconnect time so they can check **Live log**.
 
 ## 🧭 Travel by chat
 
@@ -41,7 +54,7 @@ When the prospect opens, the host creates the **Admins** folder. Add one empty f
 | GPORTAL file manager | **Home → Icarus → Config → Saved → Anticheat → Admins** |
 | Windows co-op host | `%LOCALAPPDATA%\Icarus\Saved\Anticheat\Admins` |
 
-Press **F8** on the prospect. You can change this key under **Settings → Controls**.
+Press **F8** on the prospect. If another mod changed the shortcut, assign it under **Settings → Controls → Admin Menu & Anti Cheat**.
 
 - **Dedicated server** — Enter the server admin password and choose **Admin login**. Already signed in through ICARUS? Choose **Refresh**.
 - **Co-op host** — Register yourself and open the menu to sign in automatically. No password needed.
@@ -58,7 +71,7 @@ These roles only apply to this mod. ICARUS and other mods have their own permiss
 
 ## 🛡️ PAK policy
 
-Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. For a client-only mod, use **Client-only PAK** and enter the exact file size in bytes. Select **Review changes**, then **Apply policy** to recheck everyone connected.
+Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. If you already have a saved policy, check that `rada-cheatmenu_p.pak` is on **Banned** to enable checks for known Rada assets. For a client-only mod, use **Client-only PAK** and enter the exact file size in bytes. Select **Review changes**, then **Apply policy** to recheck everyone connected.
 
 **Server → My admin bypass** starts **ON** for recognized full admins and owners. It allows that account to join with missing, extra or banned gameplay mods. Turn it off to follow the normal rules at the next check. Exceptions are logged. Everyone still needs the matching anti-cheat PAK.
 
