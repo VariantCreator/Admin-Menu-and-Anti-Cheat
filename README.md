@@ -2,9 +2,9 @@
 
 Manage your ICARUS prospect in-game. Review player activity, set mod rules and help players without leaving the session.
 
-**v0.8.6 · Week 265 · ICARUS 3.1.3.161830 · Dedicated servers and player-hosted co-op**
+**v0.8.7 · Week 265 · ICARUS 3.1.3.161830 · Dedicated servers and player-hosted co-op**
 
-[Download the Week 265 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.6/Admin-Menu-and-Anti-Cheat-0.8.6-Week-265.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
+[Download the Week 265 ZIP with instructions](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/download/v0.8.7/Admin-Menu-and-Anti-Cheat-0.8.7-Week-265.zip) · [Download the PAK](https://github.com/VariantCreator/Admin-Menu-and-Anti-Cheat/releases/latest/download/Anticheat_P.pak)
 
 ## 📦 Joining a game
 
@@ -12,7 +12,7 @@ Manage your ICARUS prospect in-game. Review player activity, set mod rules and h
 
 1. Close ICARUS. In Steam, open **Manage → Browse local files** for ICARUS.
 2. Extract the ZIP and place the PAK at the path below. Create the `mods` folder if needed.
-3. Replace any previous copy, even if it also says v0.8.6. Keep the PAK separate from gameplay merges.
+3. Replace any previous copy, even if it also says v0.8.7. Keep the PAK separate from gameplay merges.
 4. Start ICARUS and join. Regular players can skip the admin setup.
 
 ```text
@@ -54,7 +54,7 @@ When the prospect opens, the host creates the **Admins** folder. Add one empty f
 | GPORTAL file manager | **Home → Icarus → Config → Saved → Anticheat → Admins** |
 | Windows co-op host | `%LOCALAPPDATA%\Icarus\Saved\Anticheat\Admins` |
 
-Press **F8** on the prospect. If another mod changed the shortcut, assign it under **Settings → Controls → Admin Menu & Anti Cheat**.
+Press **F8** or **Ctrl + Shift + Home** on the prospect. The second shortcut works even when a controls pack leaves the menu unbound. If F8 controls your aircraft, use the alternate shortcut or choose a free key under **Settings → Controls → Admin Menu & Anti Cheat**.
 
 - **Dedicated server** — Enter the server admin password and choose **Admin login**. Already signed in through ICARUS? Choose **Refresh**.
 - **Co-op host** — Register yourself and open the menu to sign in automatically. No password needed.
@@ -74,6 +74,30 @@ These roles only apply to this mod. ICARUS and other mods have their own permiss
 Use **Required** for mods everyone needs, **Allowed** for optional mods and **Banned** for mods you block. A new policy lists other installed server mods as optional and bans the Rada Cheat Menu by default. If you already have a saved policy, check that `rada-cheatmenu_p.pak` is on **Banned** to enable checks for known Rada assets. For a client-only mod, use **Client-only PAK** and enter the exact file size in bytes. Select **Review changes**, then **Apply policy** to recheck everyone connected.
 
 **Server → My admin bypass** starts **ON** for recognized full admins and owners. It allows that account to join with missing, extra or banned gameplay mods. Turn it off to follow the normal rules at the next check. Exceptions are logged. Everyone still needs the matching anti-cheat PAK.
+
+## 🏗️ Mission structures
+
+Open **World → Mission structures → Scan sites**. An **Old site** can remain after you reset a mission and its completion record is gone. The scan shows recognized mission sites only.
+
+**Before cleanup, pick up benches and empty containers.** Removing a mission floor can also destroy your equipment. Stop the host and back up the prospect JSON and any separate mod saves, including Dova Locks, before continuing.
+
+| What you want to do | Choose |
+| --- | --- |
+| Keep progress and remove one site | **Clean selected** |
+| Keep progress and remove sites with a completed mission record | **Clean completed** |
+| Keep progress and include old sites | **Clean all listed** |
+| Replay the current mission and clear its listed sites | **Restart current + clean** |
+| End the active mission, clear replay history and Great Hunt choices, and remove all listed sites | **Reset all + clean** |
+
+Finish any active mission before using the first three options. The original mission reset buttons still work without requesting site cleanup. Review the list before confirming and scan again to see what's left.
+
+**Automatic cleanup** applies to future missions on this prospect. Turn it on before starting a mission. Use the scan for buildings already on the map.
+
+### Restoring a backup
+
+To roll back, stop the host. Save a copy of the current JSON somewhere safe. Replace it with your earlier JSON for the same prospect and restore any matching mod saves. Keep the original filename. Restart and check the world. **Everyone loses changes made after the backup.**
+
+Manual cleanup saves an additional snapshot under `Saved\Anticheat\AC_*.irs`. **Create .irs snapshot** saves one on demand. Turning on automatic cleanup creates one when you enable it, with no new snapshot for each later removal. The action log records the filename. These files require conversion. Keep a separate JSON backup. Renaming an `.irs` to `.json` won't work.
 
 ## 🛠️ In the menu
 
